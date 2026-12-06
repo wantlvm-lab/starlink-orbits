@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --color-void: #061018;
+  --color-panel: #0c1a28;
+  --color-ink: #e7eef6;
+  --color-mist: #8ea3b8;
+  --color-line: #1c3348;
+  --color-accent: #3ddec4;
+  --color-amber: #e8c27a;
+  --color-coral: #ff8a6a;
+  --color-sky: #7ec8ff;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body {
+    height: 100%;
+    background: var(--color-void);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+  }
+}
+
+@keyframes boot-creep {
+  0% {
+    transform: scaleX(0.08);
+  }
+  100% {
+    transform: scaleX(0.97);
+  }
+}
+
+@keyframes boot-count {
+  0% {
+    --boot-pct: 8;
+  }
+  100% {
+    --boot-pct: 97;
+  }
+}
+
+@property --boot-pct {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 8;
+}
+
+.boot-fill {
+  transform-origin: left center;
+  transform: scaleX(0.08);
+  animation: boot-creep 14s cubic-bezier(0.05, 0.55, 0.2, 1) forwards;
+}
+
+.boot-fill.is-done {
+  animation: none;
+  transform: scaleX(1);
+}
+
+.boot-pct {
+  animation: boot-count 14s cubic-bezier(0.05, 0.55, 0.2, 1) forwards;
+  counter-reset: boot var(--boot-pct);
+}
+
+.boot-pct::after {
+  content: counter(boot) "%";
+}
+
+.boot-pct.is-done {
+  animation: none;
+  --boot-pct: 100;
+}
+
+.city-label {
+  text-shadow:
+    0 1px 2px rgb(4 8 14 / 95%),
+    0 0 10px rgb(4 8 14 / 85%);
+}
+
+@media (max-width: 639px) {
+  .hud {
+    overflow: clip;
+  }
+
+  .hud-card,
+  .hud-foot {
+    min-height: 0;
+  }
+
+  .hud-card {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .hud-foot {
+    max-height: 34%;
+  }
+
+  .hud input,
+  .hud select,
+  .hud textarea {
+    font-size: 16px;
+  }
+
+  .hud-bar select {
+    max-width: 5.75rem;
+    padding-inline: 0.35rem;
+  }
+
+  .hud-controls {
+    flex-wrap: nowrap;
+  }
+
+  .hud-controls > button {
+    padding-inline: 0.7rem;
+  }
+
+  .stat-grid dd,
+  .sat-fields dd {
+    white-space: nowrap;
+  }
+
+  .sat-fields {
+    gap: 0.35rem 0.6rem;
+  }
+
+  .city-label button {
+    min-height: 2rem;
+    padding-inline: 0.15rem;
+    font-size: 0.6875rem;
+  }
+}
+
+.globe-vignette {
+  background: radial-gradient(ellipse at center, transparent 48%, rgb(4 8 14 / 55%) 100%);
+}
+
+@utility font-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
